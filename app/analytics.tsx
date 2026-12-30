@@ -18,7 +18,10 @@ declare global {
 function initialiseAnalytics() {
   if (!window.gtag) {
     window.dataLayer = window.dataLayer || [];
-    window.gtag = (...args: unknown[]) => window.dataLayer.push(args);
+    // Google's tag reads commands as Arguments objects and ignores plain arrays.
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
     window.gtag("js", new Date());
     window.gtag("config", measurementId, { send_page_view: false });
   }
