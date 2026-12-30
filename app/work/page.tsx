@@ -6,7 +6,7 @@ import { portfolioPipeline, workSamples } from "../data";
 export const metadata: Metadata = {
   title: "Representative Work",
   description:
-    "Representative delivery artifacts across analytics, management reporting, monitoring and data foundations.",
+    "Explore financial planning, financial reporting, production intelligence, sales analytics and data modelling by DataPillars.",
   alternates: { canonical: "/work" },
 };
 
@@ -16,8 +16,8 @@ export default function WorkPage() {
       <PageHero
         eyebrow="Representative work"
         title="Practical artifacts, built around real operating needs."
-        description="These examples illustrate the kinds of analytical, reporting and data-foundation capabilities we deliver. Public presentation is controlled to protect client confidentiality."
-        aside="Representative and anonymised where required."
+        description="See how finance teams compare forecasts with results and how production teams track output, downtime and quality."
+        aside="The financial and production previews use sample data to protect client confidentiality."
       />
 
       <section className="section work-gallery-section">

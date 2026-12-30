@@ -172,7 +172,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Representative delivery artifacts"
               title="Evidence of practical capability."
-              description="Selected, anonymised examples across analytics, reporting and data foundations."
+              description="Explore financial planning, reporting and production analytics with sample data."
             />
             <Link href="/work" className="button button-secondary">
               View our work

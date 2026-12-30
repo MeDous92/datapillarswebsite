@@ -126,6 +126,33 @@ export type WorkSample = {
 // out of descriptions and source imagery unless publication is approved.
 export const workSamples: WorkSample[] = [
   {
+    title: "Financial Planner",
+    category: "Scenario planning",
+    description:
+      "Finance teams can change selling prices, material costs and payment terms, then compare each scenario with the monthly profit and cash forecast.",
+    image: "/work/financial-planner.webp",
+    alt: "Scenario planner comparing monthly earnings forecasts under different pricing and cost assumptions",
+    focus: ["Pricing", "Cost assumptions", "Cash forecasting"],
+  },
+  {
+    title: "Financial Reporting",
+    category: "Management reporting",
+    description:
+      "Managers can see where results missed the budget, trace the gap to individual costs and review cash flow alongside the profit and loss statement.",
+    image: "/work/financial-reporting.webp",
+    alt: "Financial report comparing revenue, costs and earnings with budget alongside monthly cash balances",
+    focus: ["Budget variance", "Financial statements", "Cash flow"],
+  },
+  {
+    title: "Production Intelligence",
+    category: "Manufacturing analytics",
+    description:
+      "Production managers can compare output with targets by machine and shift, then check whether downtime, speed or quality explains a shortfall.",
+    image: "/work/production-intelligence.webp",
+    alt: "Equipment effectiveness, output against target and a comparison of production lines",
+    focus: ["Equipment effectiveness", "Output targets", "Quality losses"],
+  },
+  {
     title: "Interactive sales performance",
     category: "Insight",
     description:
@@ -133,25 +160,6 @@ export const workSamples: WorkSample[] = [
     image: "/work/sales-analytics.webp",
     alt: "Interactive sales and profit dashboard",
     focus: ["KPI design", "Drill paths", "Decision support"],
-  },
-  {
-    title: "Executive financial reporting",
-    category: "Management reporting",
-    description:
-      "A concise management view that brings financial position, comparison and trend signals into one narrative.",
-    image: "/work/executive-reporting.webp",
-    alt: "Anonymised executive financial dashboard with numerical values removed",
-    focus: ["Management narrative", "Exception focus", "Measure governance"],
-    privacyNote: "Illustrative view — numerical values intentionally removed.",
-  },
-  {
-    title: "Portfolio performance monitoring",
-    category: "Operational monitoring",
-    description:
-      "A multilingual monitoring interface designed to reveal status, target variance and areas requiring action.",
-    image: "/work/performance-monitoring.webp",
-    alt: "Arabic portfolio performance monitoring dashboard",
-    focus: ["Target tracking", "Multilingual reporting", "Action visibility"],
   },
   {
     title: "Purpose-built data model",

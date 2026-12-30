@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import test from "node:test";
 
 async function render(pathname = "/") {
@@ -63,17 +64,38 @@ test("renders recognised direct-contact icons instead of the WA abbreviation", a
   assert.doesNotMatch(html, />WA<\/span>/);
 });
 
+test("features the three new previews and excludes retired dashboards from the release", async () => {
+  const previews = [
+    ["Financial Planner", "financial-planner.webp"],
+    ["Financial Reporting", "financial-reporting.webp"],
+    ["Production Intelligence", "production-intelligence.webp"],
+  ];
+  for (const pathname of ["/", "/work"]) {
+    const html = await (await render(pathname)).text();
+    assert.doesNotMatch(html, /portfolio performance monitoring|executive financial reporting|executive-reporting|performance-monitoring/i);
+    for (const [title, file] of previews) {
+      assert.ok(html.includes(title), title);
+      assert.ok(html.includes(`src="/work/${file}"`), file);
+      assert.ok(existsSync(new URL(`../dist/client/work/${file}`, import.meta.url)), file);
+    }
+  }
+  for (const file of ["executive-reporting.png", "executive-reporting.webp", "performance-monitoring.jpg", "performance-monitoring.webp"]) {
+    assert.equal(existsSync(new URL(`../dist/client/work/${file}`, import.meta.url)), false, file);
+  }
+});
+
 test("renders the sanitised, extensible portfolio in the intended order", async () => {
   const response = await render("/work");
   const html = await response.text();
   assert.doesNotMatch(html, /Operational airline analytics/);
-  assert.match(html, /Illustrative view — numerical values intentionally removed\./);
+  assert.match(html, /previews use sample data/);
   assert.match(html, /Data products &amp; applications/);
   assert.match(html, /Data quality tools &amp; reports/);
-  assert.ok(
-    html.indexOf("Executive financial reporting") < html.indexOf("Operational analytics"),
-    "Operational analytics should be the final published sample",
-  );
+  const titles = Array.from(html.matchAll(/<h2>([^<]+)<\/h2>/g), match => match[1]);
+  assert.deepEqual(titles.slice(0, 6), [
+    "Financial Planner", "Financial Reporting", "Production Intelligence",
+    "Interactive sales performance", "Purpose-built data model", "Operational analytics",
+  ]);
 });
 
 test("renders the company LinkedIn link with its recognised icon", async () => {
